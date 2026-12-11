@@ -43,6 +43,13 @@ PRs are welcomed, but expose your idea before implementing it to ensure it's in 
 
 `npm run package` to generate installable package (`.streamDeckPlugin`)
 
+### Linux
+
+On Linux there is no official Stream Deck app, but Linux hosts that run plugins as processes (the `CodePathLin` manifest entry), such as Demilune, can run this plugin. They start `plugin/linux/launch.sh`, which runs the plugin with Node.js 22 or newer instead of loading `plugin/app.html` in a browser.
+
+- The launcher looks for `node` on `PATH`, then in common install locations (Volta, nvm, `~/.local`, `/usr/local/bin`, `/usr/bin`). Set `MULTIOBS_NODE` to the path of a `node` binary to use a specific one.
+- `npm run build` produces both the browser and the Linux build. `npm run package-linux` zips the build folder into an installable `.streamDeckPlugin` on Linux, keeping `launch.sh` executable.
+
 ---
 
 _Multi OBS Controller plugin is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the [OBS Project](https://obsproject.com/). All product, company names and logos are trademarks™ or registered® trademarks of their respective owners._

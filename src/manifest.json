@@ -8,6 +8,7 @@
 	"URL": "https://theca11.github.io/multi-obs-controller",
 	"Icon": "assets/pluginIcon",
 	"CodePath": "plugin/app.html",
+	"CodePathLin": "plugin/linux/launch.sh",
 	"PropertyInspectorPath": "propertyInspector/inspector.html",
 	"DefaultWindowSize": [495, 675],
 	"Software": {
@@ -21,6 +22,10 @@
 		{
 			"Platform": "windows",
 			"MinimumVersion": "10"
+		},
+		{
+			"Platform": "linux",
+			"MinimumVersion": "1.0"
 		}
 	],
 	"Category": "Multi OBS Controller",

@@ -7,6 +7,7 @@
 		"dev": "webpack --watch --mode=development",
 		"build": "webpack --mode=production",
 		"package": "cd ./dist && npx trash dev.theca11.multiobs.streamDeckPlugin && DistributionTool.exe -b -i ../build/dev.theca11.multiobs.sdPlugin -o .",
+		"package-linux": "mkdir -p ./dist && cd ./build && rm -f ../dist/dev.theca11.multiobs.streamDeckPlugin && zip -qr ../dist/dev.theca11.multiobs.streamDeckPlugin dev.theca11.multiobs.sdPlugin",
 		"release": "npm run package",
 		"lint": "eslint .",
 		"lint-fix": "eslint --fix ."

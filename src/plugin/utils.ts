@@ -74,6 +74,11 @@ export class SVGUtils {
 	 * @returns Rectangle defining the bounding box
 	 */
 	static getTextBbox(text: string, fontFamily: string, fontWeight: string, testSize = 30, width = 144, height = 144) {
+		// The Linux build runs in Node.js, which has no DOM to measure text with
+		if (typeof document === 'undefined') {
+			return SVGUtils.estimateTextBbox(text, testSize);
+		}
+
 		const svgEl = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
 		svgEl.setAttribute('width', width.toString());
 		svgEl.setAttribute('height', height.toString());
@@ -89,6 +94,30 @@ export class SVGUtils {
 		const textBBox = textEl.getBBox();
 		toRemove?.remove();
 		return textBBox;
+	}
+
+	/**
+	 * Approximate the bounding box of a bold Arial text string, without a DOM.
+	 * Widths are Arial Bold advance widths in em, which cover what stats show
+	 * (digits, units, punctuation); other characters count as 0.6 em.
+	 * @param text Text string to measure
+	 * @param fontSize Font size
+	 * @returns Rectangle-like object with the estimated width and height
+	 */
+	static estimateTextBbox(text: string, fontSize = 30) {
+		const narrow = '.,:;!|\'ijl ';
+		const wide = '%MWmw@';
+		let ems = 0;
+		for (const char of text) {
+			if (/[0-9]/.test(char)) ems += 0.556;
+			else if (narrow.includes(char)) ems += 0.278;
+			else if (wide.includes(char)) ems += 0.889;
+			else if (char === '/' || char === '-') ems += 0.333;
+			else if (/[A-Z]/.test(char)) ems += 0.722;
+			else ems += 0.6;
+		}
+		// getBBox reports the font's line height (about 1.15 em for Arial)
+		return { x: 0, y: -fontSize, width: ems * fontSize, height: fontSize * 1.15 };
 	}
 
 	/**
